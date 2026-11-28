@@ -1,0 +1,27 @@
+name: Feature Request
+description: Propose a new capability, clinical workflow, or engineering improvement
+title: "feat(<module>): "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem Statement
+      description: What farmer, veterinarian, or biosecurity problem does this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the expected behavior, UX, or API contract.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      placeholder: |
+        - [ ] Works offline & syncs cleanly
+        - [ ] Meets WCAG 2.2 AA contrast & 48dp touch targets
+        - [ ] Covered by automated tests

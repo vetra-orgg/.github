@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 410" width="1200" height="410" fill="none" role="img" aria-label="Vetra Platform Animated System Architecture">
+  <defs>
+    <linearGradient id="archBg" x1="0" y1="0" x2="1200" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111C05"/>
+      <stop offset="100%" stop-color="#1C2E09"/>
+    </linearGradient>
+    <pattern id="archGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94E130" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <style>
+      .flow-line {
+        stroke-dasharray: 8 10;
+        animation: dashFlow 1.8s linear infinite;
+      }
+      .flow-line-slow {
+        stroke-dasharray: 6 12;
+        animation: dashFlow 2.6s linear infinite;
+      }
+      .status-pulse {
+        animation: pulseOp 2.2s ease-in-out infinite;
+      }
+      @keyframes dashFlow {
+        from { stroke-dashoffset: 36; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes pulseOp {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="410" rx="18" fill="url(#archBg)"/>
+  <rect width="1200" height="410" rx="18" fill="url(#archGrid)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="408.5" rx="17.25" stroke="#94E130" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="38" y="42" fill="#94E130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.6">VETRA PLATFORM ARCHITECTURE · LIVE DATA FLOW</text>
+  <circle class="status-pulse" cx="1072" cy="37" r="4" fill="#94E130"/>
+  <text x="1084" y="41" fill="#FAF8F5" fill-opacity="0.78" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">PRODUCTION</text>
+
+  <!-- Column 1: Client Surfaces -->
+  <g transform="translate(38, 72)">
+    <!-- Mobile App -->
+    <rect x="0" y="0" width="254" height="92" rx="14" fill="#182908" stroke="#94E130" stroke-opacity="0.42" stroke-width="1.2"/>
+    <text x="18" y="27" fill="#94E130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">FIELD CLIENT</text>
+    <text x="18" y="50" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">vetra-mobile</text>
+    <text x="18" y="72" fill="#FAF8F5" fill-opacity="0.68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Flutter · Drift SQLite · Rust FFI</text>
+
+    <!-- Gov Dashboard -->
+    <rect x="0" y="108" width="254" height="92" rx="14" fill="#182908" stroke="#FAF8F5" stroke-opacity="0.18" stroke-width="1.2"/>
+    <text x="18" y="135" fill="#94E130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">COMMAND CENTER</text>
+    <text x="18" y="158" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">vetra-gov-dashboard</text>
+    <text x="18" y="180" fill="#FAF8F5" fill-opacity="0.68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">React · Leaflet GIS · 5/15km Rings</text>
+
+    <!-- Web + Admin -->
+    <rect x="0" y="216" width="254" height="92" rx="14" fill="#182908" stroke="#FAF8F5" stroke-opacity="0.18" stroke-width="1.2"/>
+    <text x="18" y="243" fill="#94E130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">WEB &amp; OPS</text>
+    <text x="18" y="266" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700">vetra-website &amp; admin</text>
+    <text x="18" y="288" fill="#FAF8F5" fill-opacity="0.68" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11.5">Cloudflare Workers · APK Portal</text>
+  </g>
+
+  <!-- Animated flow connectors: Clients -> Edge -->
+  <path d="M 292 118 C 338 118, 338 226, 378 226" stroke="#94E130" stroke-opacity="0.22" stroke-width="2"/>
+  <path class="flow-line" d="M 292 118 C 338 118, 338 226, 378 226" stroke="#94E130" stroke-width="2"/>
+
+  <path d="M 292 226 L 378 226" stroke="#94E130" stroke-opacity="0.22" stroke-width="2"/>
+  <path class="flow-line" d="M 292 226 L 378 226" stroke="#94E130" stroke-width="2"/>
+
+  <path d="M 292 334 C 338 334, 338 226, 378 226" stroke="#94E130" stroke-opacity="0.22" stroke-width="2"/>
+  <path class="flow-line-slow" d="M 292 334 C 338 334, 338 226, 378 226" stroke="#94E130" stroke-width="2"/>
+
+  <!-- Column 2: Edge + Core API -->
+  <g transform="translate(378, 92)">
+    <rect x="0" y="0" width="352" height="268" rx="16" fill="#142206" stroke="#94E130" stroke-opacity="0.52" stroke-width="1.5"/>
+    <text x="20" y="30" fill="#94E130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700">CLOUDFLARE TLS → AWS LIGHTSAIL</text>
+    <text x="20" y="56" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="800">vetra-backend</text>
+    <text x="20" y="78" fill="#FAF8F5" fill-opacity="0.72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">Spring Boot 3.5 · Java 21 · JWT · Nginx HTTP/2</text>
+
+    <!-- Sub-services inside stack -->
+    <rect x="20" y="98" width="312" height="44" rx="10" fill="#1F340B" stroke="#FAF8F5" stroke-opacity="0.14"/>
+    <text x="34" y="117" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700">PostgreSQL 17 + PostGIS 3.5</text>
+    <text x="34" y="133" fill="#94E130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">39 Flyway migrations · Daily pg_dump + Snapshot</text>
+
+    <rect x="20" y="152" width="312" height="44" rx="10" fill="#1F340B" stroke="#FAF8F5" stroke-opacity="0.14"/>
+    <text x="34" y="171" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700">Redis 7.4 + Grafana Tempo</text>
+    <text x="34" y="187" fill="#FAF8F5" fill-opacity="0.68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Cache · Rate Limits · OTLP Distributed Tracing</text>
+
+    <rect x="20" y="206" width="312" height="44" rx="10" fill="#1F340B" stroke="#FAF8F5" stroke-opacity="0.14"/>
+    <text x="34" y="225" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700">FCM Push + Gemini AI Gateway</text>
+    <text x="34" y="241" fill="#FAF8F5" fill-opacity="0.68" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">Outbreak Alerts · Clinical Triage Advisory</text>
+  </g>
+
+  <!-- Animated connectors: Core API -> Compute & ML -->
+  <path d="M 730 182 C 774 182, 774 152, 820 152" stroke="#94E130" stroke-opacity="0.22" stroke-width="2"/>
+  <path class="flow-line" d="M 730 182 C 774 182, 774 152, 820 152" stroke="#94E130" stroke-width="2"/>
+
+  <path d="M 820 286 C 774 286, 774 242, 730 242" stroke="#94E130" stroke-opacity="0.22" stroke-width="2"/>
+  <path class="flow-line-slow" d="M 820 286 C 774 286, 774 242, 730 242" stroke="#94E130" stroke-width="2"/>
+
+  <!-- Column 3: Rust Compute & ML -->
+  <g transform="translate(820, 78)">
+    <rect x="0" y="0" width="342" height="148" rx="14" fill="#182908" stroke="#94E130" stroke-opacity="0.45" stroke-width="1.3"/>
+    <text x="20" y="28" fill="#94E130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">NATIVE COMPUTE SIDECAR</text>
+    <text x="20" y="52" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="800">vetra-rust (geo-engine)</text>
+    <text x="20" y="76" fill="#FAF8F5" fill-opacity="0.80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">• Grid-accelerated DBSCAN &amp; RFC 7946 rings</text>
+    <text x="20" y="96" fill="#FAF8F5" fill-opacity="0.80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">• Pure-Rust XGBoost v3 + Lundberg TreeSHAP</text>
+    <text x="20" y="116" fill="#FAF8F5" fill-opacity="0.80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">• Ed25519 digital passport signing &amp; FFI</text>
+    <text x="20" y="136" fill="#94E130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">0.00e+00 numerical drift vs Python</text>
+
+    <rect x="0" y="166" width="342" height="128" rx="14" fill="#182908" stroke="#FAF8F5" stroke-opacity="0.20" stroke-width="1.2"/>
+    <text x="20" y="194" fill="#94E130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">TRAINING &amp; RELEASE AUTOMATION</text>
+    <text x="20" y="218" fill="#FAF8F5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="800">vetra-ai-ml &amp; vetra-releases</text>
+    <text x="20" y="242" fill="#FAF8F5" fill-opacity="0.80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">• 21-feature NASA POWER + spatial XGBoost v3</text>
+    <text x="20" y="262" fill="#FAF8F5" fill-opacity="0.80" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">• Automated v* tag CI → SHA-256 verified APKs</text>
+    <text x="20" y="282" fill="#94E130" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10">ROC-AUC 0.8105 · ECE 0.0597 · Split-ABI APKs</text>
+  </g>
+</svg>

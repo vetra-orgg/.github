@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a Security Vulnerability Privately
+    url: https://github.com/vetra-orgg/.github/blob/main/SECURITY.md
+    about: Please never report security issues in public issues — follow our private disclosure policy.
+  - name: Vetra Portal & Downloads
+    url: https://vetra.co.in
+    about: Official product portal and latest verified Android APK downloads.

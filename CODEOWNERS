@@ -1,0 +1,7 @@
+# Default code review ownership inherited across vetra-orgg repositories.
+# Individual repositories may add their own .github/CODEOWNERS to override paths.
+
+* @omrajput14 @omrajputprojects
+/.github/ @omrajput14 @omrajputprojects
+/GOVERNANCE.md @omrajput14
+/SECURITY.md @omrajput14
