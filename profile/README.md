@@ -30,6 +30,7 @@
         <li><strong>On-Device AI Disease Screening</strong> — Rapid field triage for lumpy skin, FMD, mastitis, and bovine clinical symptoms with camera quality gating and offline SQLite persistence.</li>
         <li><strong>Ed25519 Signed Digital Animal Passports</strong> — Tamper-evident QR health identities verifiable offline in rural connectivity zones across 4 languages (<code>en</code>, <code>hi</code>, <code>mr</code>, <code>ur</code> with full RTL).</li>
         <li><strong>Geospatial Outbreak Surveillance</strong> — Grid-accelerated Rust DBSCAN clustering, RFC 7946 5 km / 15 km containment rings, and 21-feature NASA POWER + spatial XGBoost v3 escalation forecasting with Lundberg TreeSHAP explainability.</li>
+        <li><strong>Clinical Veterinary RAG (<code>vetra-rag</code>)</strong> — Evidence-grounded AI triage &amp; advisor citations backed by 12 curated ICAR/DAHD/WOAH SOPs, multilingual (<code>en</code>/<code>hi</code>/<code>mr</code>/<code>ur</code>) clinical glossary, Gemini Embeddings, and hybrid BM25 + PostgreSQL <code>pgvector</code> RRF retrieval (<code>MRR 1.000</code>, <code>Recall@10 1.000</code>).</li>
         <li><strong>End-to-End Automated Delivery</strong> — Automated CI/CD publishing SHA-256 verified split-ABI &amp; universal Android APKs to <a href="https://github.com/vetra-orgg/vetra-releases"><code>vetra-releases</code></a> and edge-deployed web services on Cloudflare Workers.</li>
       </ul>
     </td>
@@ -63,6 +64,7 @@
 | **`vetra-backend`** | `Private` | Java 21 · Spring Boot 3.5 · PostGIS 17 · Redis 7 | Core REST API (39 Flyway migrations), EVMR, AI gateway, tracing & Lightsail/AWS IaC |
 | **`vetra-rust`** | `Private` | Rust · Axum · XGBoost · Ed25519 | Native spatial clustering (`DBSCAN`), containment rings, TreeSHAP & cryptographic passports |
 | **`vetra-ai-ml`** | `Private` | Python 3.12 · XGBoost · scikit-learn | Outbreak risk training pipeline & `0.00e+00` Python-vs-Rust parity validation |
+| **`vetra-rag`** | `Private` | Python · `pgvector` · Gemini Embeddings · Hybrid RRF | Veterinary clinical RAG SOP corpus (ICAR/DAHD/WOAH), chunking optimizer, ingestion & retrieval eval gate (`MRR 1.000`) |
 | **`vetra-gov-dashboard`** | `Private` | React 18 · TypeScript · Leaflet · TanStack Query | Epidemiological command center with geodesic containment rings & forecast triage |
 | **`vetra-admin-dashboard`** | `Private` | React 18 · Vite · TypeScript · Tailwind | Platform administration, telemetry & PostgreSQL database explorer |
 | **`vetra-website`** | `Private` | Next.js · vinext · Cloudflare Workers | Public portal (`vetra.co.in`) & zero-downtime latest APK download proxy |
